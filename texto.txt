@@ -1,24 +1,59 @@
-const listaPerros = document.getElementById("lista-perros");
-const btnCargar = document.getElementById("btnCargar");
+const contenedorPersonajes = document.getElementById("contenedorPersonajes");
+const btnPush = document.getElementById("btnPush");
+const resultadoPush = document.getElementById("resultadoPush");
 
-async function cargarRazas() {
-  try {
-    const respuesta = await fetch("https://dog.ceo/api/breeds/list/all");
-    const data = await respuesta.json();
+let personajes = [];
 
-    const razas = Object.keys(data.message);
+async function consultarPersonajes() {
+    const respuesta = await fetch("https://rickandmortyapi.com/api/character");
+    const info = await respuesta.json();
 
-    listaPerros.innerHTML = "";
+    personajes = info.results;
 
-    razas.forEach((raza) => {
-      const li = document.createElement("li");
-      li.textContent = raza;
-      listaPerros.appendChild(li);
-    });
-
-  } catch (error) {
-    console.error("Error al cargar razas:", error);
-  }
+    mostrarPersonajes();
 }
 
-btnCargar.addEventListener("click", cargarRazas);
+function mostrarPersonajes() {
+    let html = "";
+
+    personajes.forEach(personaje => {
+        html += `
+            <div class="tarjetaPersonaje">
+                <img src="${personaje.image}" alt="${personaje.name}">
+
+                <div class="contenido-tarjeta">
+                    <span class="badge">ID: ${personaje.id}</span>
+
+                    <h3>${personaje.name}</h3>
+
+                    <p><strong>Especie:</strong> ${personaje.species}</p>
+                    <p><strong>Estado:</strong> ${personaje.status}</p>
+                </div>
+            </div>
+        `;
+    });
+
+    contenedorPersonajes.innerHTML = html;
+}
+
+function agregarPersonajePush() {
+    const nuevoPersonaje = {
+        id: 999,
+        name: "Personaje agregado con push",
+        species: "Desconocida",
+        status: "Alive",
+        image: "https://rickandmortyapi.com/api/character/avatar/19.jpeg"
+    };
+
+    personajes.push(nuevoPersonaje);
+
+    mostrarPersonajes();
+
+    resultadoPush.textContent = `Se agregó un personaje al final del array. Total de personajes: ${personajes.length}`;
+
+    console.log("Array después de push:", personajes);
+}
+
+btnPush.addEventListener("click", agregarPersonajePush);
+
+consultarPersonajes();

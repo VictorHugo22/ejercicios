@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Prueba</title>
+</head>
+
+<body>
+
+    <h1>Prueba fetch</h1>
+    <pre id="resultado"></pre>
+
+    <script>
+        async function probar() {
+            const respuesta = await fetch("/login", {
+                method: "POST"
+            });
+
+            const data = await respuesta.json();
+
+            document.getElementById("resultado").textContent =
+                JSON.stringify(data, null, 2);
+        }
+
+        probar();
+    </script>
+
+</body>
+
+</html>

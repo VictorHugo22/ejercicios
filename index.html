@@ -10,10 +10,129 @@
 </head>
 
 <body>
-    <h1> API </h1>
-    <button id="btnCargar"> Cargar</button>
-    <ul id="lista">
-    </ul>
+
+
+    <!-- <button id="btnCargar"> Cargar</button> -->
+
+    <section class="seccion-personajes">
+        <h1> API </h1>
+        <div id="contenedorPersonajes" class="tarjeta-personajes">
+            Cargando...
+        </div>
+    </section>
+
+    <section class="seccion-personajes">
+        <h1> Eliminados </h1>
+        <div id="contenedorPersonajesEliminados" class="tarjeta-personajes">
+            Cargando...
+        </div>
+    </section>
+
+    <section class="seccion-personajes">
+        <h1> Objetos </h1>
+        <div id="contenedorObjetos" >
+            Cargando...
+        </div>
+    </section>
+
+    <section class="seccion-personajes">
+        <h1> Funcion .assign </h1>
+        <div id="contenedorAssign" class="tarjeta-personajes">
+            Cargando...
+        </div>
+    </section>
+
+
+
+
+    <section class="seccion-arrays">
+        <h2>Funciones de Arrays</h2>
+
+        <div class="card-array">
+            <h3>.push()</h3>
+            <p>Se agrega un nuevo personaje al final del arreglo.</p>
+
+            <button id="btnPush">Aplicar .push()</button>
+
+            <div id="resultadoPush" class="mensajeResultado"></div>
+        </div>
+
+        <div class="card-array">
+            <h3>.pop()</h3>
+            <p>Se elimina el ultimo personaje del arreglo.</p>
+
+            <button id="btnPop">Aplicar .pop()</button>
+
+            <div id="resultadoPop" class="mensajeResultado"></div>
+        </div>
+
+        <div class="card-array">
+            <h3>.shift()</h3>
+            <p>Se elimina el primer personaje del arreglo.</p>
+
+            <button id="btnShift">Aplicar .shift()</button>
+
+            <div id="resultadoShift" class="mensajeResultado"></div>
+        </div>
+
+        <div class="card-array">
+            <h3>.unshift()</h3>
+            <p>Se agrega un personaje al inicio del arreglo.</p>
+
+            <button id="btnUnshift">Aplicar .unshift()</button>
+
+            <div id="resultadoUnshift" class="mensajeResultado"></div>
+        </div>
+
+        <div class="card-array">
+            <h3>.splice()</h3>
+            <p>Se eliminaran los ultimos cinco elementos del arreglo.</p>
+
+            <button id="btnSplice">Aplicar .splice()</button>
+
+            <div id="resultadoSplice" class="mensajeResultado"></div>
+        </div>
+    </section>
+
+    <section class="seccion-arrays">
+        <h2>Funciones de Objetos</h2>
+        <div class="card-array">
+            <h3>.keys()</h3>
+            <p> Se obtienen los identificadores del objeto. </p>
+
+            <button id="btnKeys">Aplicar .keys()</button>
+
+        </div>
+
+        <div class="card-array">
+            <h3>.values()</h3>
+            <p> Se obtienen los valores del objeto. </p>
+
+            <button id="btnValues">Aplicar .values()</button>
+
+        </div>
+
+        <div class="card-array">
+            <h3>.entries()</h3>
+            <p>  </p>
+
+            <button id="btnEntries">Aplicar .entries()</button>
+
+        </div>
+
+        <div class="card-array">
+            <h3>.assign()</h3>
+            <p>  </p>
+
+            <button id="btnAssign">Aplicar .assign()</button>
+
+        </div>
+    </section>
+
     <script src="script.js"></script>
 </body>
+
 </html>
+
+
+<!-- garbage collector -->
